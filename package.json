@@ -1,0 +1,70 @@
+{
+  "name": "browser-storage-fault-lab",
+  "version": "0.1.0-beta.1",
+  "description": "Lightweight, framework-independent testing library for simulating browser localStorage and sessionStorage failures",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "keywords": [
+    "localStorage",
+    "sessionStorage",
+    "web-storage",
+    "fault-injection",
+    "testing",
+    "playwright",
+    "vitest",
+    "quota-exceeded",
+    "browser-storage"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./playwright": {
+      "types": "./dist/playwright/index.d.ts",
+      "default": "./dist/playwright/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "@playwright/test": "^1.40.0"
+  },
+  "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "lint:pkg": "publint && attw --pack . --profile esm-only",
+    "check": "npm run typecheck && npm run build && npm run test:unit && npm run lint:pkg",
+    "prepublishOnly": "npm run check"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "jsdom": "^31.0.1",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.8",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
