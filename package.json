@@ -3,6 +3,14 @@
   "version": "0.1.0-beta.1",
   "description": "Lightweight, framework-independent testing library for simulating browser localStorage and sessionStorage failures",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haseebAhmedAnsarii/browser-storage-fault-lab.git"
+  },
+  "homepage": "https://github.com/haseebAhmedAnsarii/browser-storage-fault-lab#readme",
+  "bugs": {
+    "url": "https://github.com/haseebAhmedAnsarii/browser-storage-fault-lab/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "keywords": [
